@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Comandos - Samara</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+
+<style>
+/* ==========================================
+   1. CSS - CONFIGURAÇÕES GERAIS E FUNDO
+   ========================================== */
+body { margin: 0; padding: 0; background: #0a0a0a; color: #dcdcdc; font-family: "Segoe UI", Arial; overflow-x: hidden; }
+
+/* ==========================================
+   2. CSS - BARRA DE FAVORITOS (TOPO)
+   ========================================== */
+.barra-favoritos {
+    background-color: #141414; border-bottom: 1px solid #333; padding: 6px 15px;
+    display: flex; gap: 8px; align-items: center; justify-content: flex-start; width: 100%; box-sizing: border-box;
+}
+.favorito, .dropbtn {
+    background: #2a2a2a; color: #dcdcdc; text-decoration: none; font-size: 11px; padding: 5px 12px;
+    border-radius: 20px; display: flex; align-items: center; gap: 6px; border: 1px solid transparent;
+    transition: all 0.2s; font-weight: bold; cursor: pointer; outline: none;
+}
+.favorito:hover, .dropdown:hover .dropbtn { background: #e6a8d7; color: #000; border-color: #e6a8d7; }
+
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+    display: none; position: absolute; background-color: #1a1a1a; min-width: 170px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); z-index: 10000; border-radius: 8px; border: 1px solid #333; top: 100%; left: 0; margin-top: 5px; overflow: hidden;
+}
+.dropdown-content a { color: #dcdcdc; padding: 10px 15px; text-decoration: none; display: block; font-size: 11px; font-weight: bold; border-bottom: 1px solid #2a2a2a; transition: 0.2s; }
+.dropdown-content a:hover { background-color: #2a2a2a; color: #e6a8d7; }
+.dropdown:hover .dropdown-content { display: block; }
+
+/* ==========================================
+   3. CSS - LAYOUT PRINCIPAL
+   ========================================== */
+.main-wrapper { padding: 15px; text-align: center; }
+.container { max-width: 1550px; margin: auto; display: grid; grid-template-columns: 2.5fr 1fr; gap: 20px; align-items: start; align-content: start; text-align: left; }
+
+/* ==========================================
+   4. CSS - MENU DE MARCAS DE OLT
+   ========================================== */
+.menu-olts { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+.menu-olts button { 
+    background: #1a1a1a; color: #e6a8d7; border: 1px solid #2a2a2a; padding: 8px 18px; 
+    border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; transition: 0.2s;
+}
+.menu-olts button:hover { background: #e6a8d7; color: #000; }
+
+/* ==========================================
+   5. CSS - PAINEL ESQUERDO (MOTOR OLT E INPUTS)
+   ========================================== */
+.left-panel {.left-panel { background: #101010; border: 1px solid #2a2a2a; border-radius: 8px; padding: 15px; align-self: start; height: fit-content; }
+ background: #101010; border: 1px solid #2a2a2a; border-radius: 8px; padding: 15px; align-self: start; }
+
+.submenu { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; justify-content: center; }
+.submenu button { background: #2a2a2a; color: #e6a8d7; border: 1px solid #e6a8d7; padding: 5px 12px; border-radius: 15px; font-size: 11px; font-weight: bold; cursor: pointer; transition: 0.2s;}
+.submenu button:hover { background: #e6a8d7; color: #000; }
+
+.painel-central-grid { display: grid; grid-template-columns: 220px 1fr; gap: 15px; align-items: start; }
+
+.inputs-verticais { display: flex; flex-direction: column; gap: 8px; height: 500px; overflow-y: auto; padding-right: 8px; }
+.inputs-verticais::-webkit-scrollbar { width: 5px; }
+.inputs-verticais::-webkit-scrollbar-thumb { background: #e6a8d7; border-radius: 10px; }
+.inputs-verticais input { width: 100%; padding: 10px; font-size: 11px; background: #141414; border: 1px solid #333; color: white; border-radius: 6px; outline: none; box-sizing: border-box; }
+.inputs-verticais input:focus { border-color: #e6a8d7; }
+
+.display {
+    height: 500px; overflow-y: auto; white-space: pre-line; font-family: monospace; font-size: 13px; 
+    color: #ffffff; line-height: 1.6; background: #000; padding: 15px; border-radius: 6px; border: 1px solid #1f1f1f; box-sizing: border-box;
+}
+.display::-webkit-scrollbar { width: 6px; }
+.display::-webkit-scrollbar-thumb { background: #e6a8d7; border-radius: 6px; }
+
+.cmd-title { color: #e6a8d7; font-weight: bold; display: block; margin-top: 15px; text-transform: uppercase; border-bottom: 1px solid #222; font-size: 12px; padding-bottom: 2px;}
+.cmd-comment { color: #777; font-style: italic; font-size: 12px; display: block; margin-bottom: 4px; }
+.cmd-alert { color: #ffcc00; font-weight: bold; display: block; margin-top: 5px; font-size: 11px; }
+
+.action-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; border-top: 1px solid #2a2a2a; padding-top: 15px; }
+.clear-btn, .copy-btn { padding: 10px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.3s; border: none;}
+.clear-btn { background: #1a1a1a; border: 1px solid #333; color: #a0a0a0; }
+.clear-btn.active-clear { background: #dc3545 !important; color: white !important; }
+.copy-btn { background: #e6a8d7; color: #000; }
+.copy-btn.success { background: #28a745 !important; color: white !important; }
+
+/* ==========================================
+   6. CSS - PAINEL DIREITO (FERRAMENTAS DE BOLSO)
+   ========================================== */
+.right-panel { display: flex; flex-direction: column; gap: 15px; }
+.tool-box { background: #101010; border: 1px solid #2a2a2a; border-radius: 8px; padding: 15px; }
+.box-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a2a; padding-bottom: 6px; margin-bottom: 10px; }
+.box-header h3 { margin: 0; font-size: 12px; color: #e6a8d7; text-transform: uppercase; }
+
+.btn-limpar-pequeno { 
+    background: #1a1a1a; border: 1px solid #333; color: #a0a0a0; font-size: 9px; font-weight: bold; 
+    cursor: pointer; border-radius: 4px; padding: 3px 8px; transition: 0.2s; text-transform: uppercase;
+}
+.btn-limpar-pequeno:hover { background: #dc3545; color: #fff; border-color: #dc3545; }
+
+.tool-box textarea, .os-input { width: 100%; background: #141414; border: 1px solid #333; color: #dcdcdc; padding: 8px; border-radius: 6px; resize: none; outline: none; box-sizing: border-box; font-size: 11px; }
+
+.formatador-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-top: 8px; }
+.f-btn { background: #2a2a2a; color: #dcdcdc; border: 1px solid #333; padding: 6px 0; border-radius: 4px; font-size: 9px; font-weight: bold; cursor: pointer; transition: 0.2s; text-align: center; }
+.f-btn:hover { background: #e6a8d7; color: #000; }
+
+.accordion-header { cursor: pointer; user-select: none; }
+.accordion-body { display: none; padding-top: 10px; }
+.active + .accordion-body { display: block; }
+.btn-copy-os { width: 100%; background: #e6a8d7; color: #000; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.3s;}
+
+/* ==========================================
+   7. CSS - JANELAS POP-UP E MODAIS
+   ========================================== */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(2px);
+}
+.modal-content {
+    background: #101010; border: 1px solid #e6a8d7; border-radius: 12px; width: 1100px; 
+    max-width: 95%; max-height: 96vh; display: flex; flex-direction: column; box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+}
+.modal-header { padding: 15px 20px; border-bottom: 1px solid #2a2a2a; display: flex; justify-content: space-between; align-items: center; }
+.modal-header h2, .modal-header h3 { margin: 0; color: #e6a8d7; font-size: 16px; display: flex; align-items: center; gap: 8px;}
+.close-modal { cursor: pointer; color: #888; font-size: 28px; font-weight: bold; transition: 0.2s; line-height: 1;}
+.close-modal:hover { color: #fff; }
+
+.modal-body { padding: 20px; overflow-y: auto; }
+.modal-body::-webkit-scrollbar { width: 6px; }
+.modal-body::-webkit-scrollbar-track { background: #1a1a1a; }
+.modal-body::-webkit-scrollbar-thumb { background: #e6a8d7; border-radius: 6px; }
+
+.senhas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pwd-column h3 { color: #ffffff; border-bottom: 2px solid #e6a8d7; padding-bottom: 5px; margin-top: 0; font-size: 14px;}
+
+.pwd-card { background: #1a1a1a; border: 1px solid #333; border-radius: 6px; margin-bottom: 12px; padding: 10px; }
+.pwd-card h4 { margin: 0 0 8px 0; color: #e6a8d7; font-size: 12px; font-weight: normal; }
+
+.ip-box { display: flex; gap: 5px; margin-bottom: 10px; }
+.ip-box input { flex: 1; padding: 5px 8px; background: #0a0a0a; border: 1px solid #444; color: white; border-radius: 4px; font-size: 11px; outline: none; }
+.ip-box input:focus { border-color: #e6a8d7; }
+.ip-box button { background: #2a2a2a; border: 1px solid #555; color: #e6a8d7; border-radius: 4px; cursor: pointer; font-size: 10px; padding: 0 8px; font-weight: bold; transition: 0.2s;}
+.ip-box button:hover { background: #e6a8d7; color: #000; border-color: #e6a8d7; }
+
+.pwd-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 4px 0; border-bottom: 1px dashed #2a2a2a; }
+.pwd-row:last-child { border-bottom: none; padding-bottom: 0; }
+.pwd-user { color: #aaa; width: 45%; display: flex; align-items: center; gap: 4px;}
+.pwd-pass { color: #fff; font-family: monospace; font-size: 12px; font-weight: bold; width: 55%; text-align: left; display: flex; align-items: center; gap: 4px;}
+
+.btn-copy-icon { background: none; border: none; color: #666; font-size: 13px; cursor: pointer; transition: 0.2s; padding: 0 4px; display: flex; align-items: center;}
+.btn-copy-icon:hover { color: #e6a8d7; transform: scale(1.1); }
+.btn-copy-icon.copied { color: #28a745; }
+
+.pwd-obs { background: #1a1a1a; padding: 12px; border-radius: 6px; font-size: 11px; color: #dcdcdc; border-left: 3px solid #ffcc00; margin-top: 5px; line-height: 1.5; }
+
+.vsc-section { margin-top: 20px; padding-top: 15px; border-top: 2px dashed #333; }
+.vsc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+.ip-badge { background: #2a2a2a; color: #e6a8d7; padding: 3px 6px; border-radius: 4px; font-size: 10px; display: inline-block; margin-bottom: 8px; font-family: monospace; }
+
+.dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 10px; border: 1px solid rgba(255,255,255,0.1); }
+.footer { text-align: center; font-size: 11px; color: #555; margin-top: 20px; padding-bottom: 20px; width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="barra-favoritos">
+    <div class="dropdown">
+        <button class="dropbtn">⚙️ VSC</button>
+        <div class="dropdown-content">
+            <a href="https://vsc-fla.go.akamai-access.com/voipadmin/" target="_blank">VSC Fortaleza</a>
+            <a href="https://vsc-ntl.go.akamai-access.com/voipadmin/body.asp" target="_blank">VSC Natal</a>
+            <a href="https://vsc-ntl.go.akamai-access.com/voipadmin/body.asp" target="_blank">VSC João Pessoa</a>
+        </div>
+    </div>
+    <button class="favorito" onclick="abrirModalSenhas()">⚙️ Senhas de Acesso</button>
+    <button class="favorito" onclick="abrirModal('modalUnm')">⚙️ Legenda UNM</button>
+</div>
+
+<div class="main-wrapper">
+    <h1>Painel de Comandos Operacionais</h1>
+    
+    <div class="menu-olts">
+        <button onclick="carregarOlt('CALIX')">CALIX</button>
+        <button onclick="carregarOlt('DATACOM')">DATACOM</button>
+        <button onclick="carregarOlt('HUAWEI')">HUAWEI</button>
+        <button onclick="carregarOlt('ZTE')">ZTE</button>
+        <button onclick="carregarOlt('NOKIA')">NOKIA</button>
+        <button onclick="carregarOlt('ZHONE')">ZHONE</button>
+        <button onclick="carregarOlt('PARKS')">PARKS</button>
+        <button onclick="carregarOlt('VSOL')">VSOL</button>
+        <button onclick="carregarOlt('FURUKAWA')">FURUKAWA</button>
+    </div>
+
+    <div class="container">
+        
+        <div class="left-panel">
+            <div id="submenu-area" class="submenu"></div>
+            
+            <div class="painel-central-grid">
+                <div id="inputs-area" class="inputs-verticais"></div>
+                <div id="tela" class="display">Selecione uma OLT acima para iniciar...</div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="clear-btn" id="btnLimparInputs" onclick="limparInputs()">Limpar Campos</button>
+                <button class="copy-btn" id="btnCopiarCmd" onclick="copiarComando()">Copiar Comando</button>
+            </div> 
+
+            <div style="padding: 10px; border-bottom: 1px solid #2a2a2a; color: #e6a8d7; font-weight: bold; font-size: 11px;">
+        🛠️ ÁREA EM CONSTRUÇÃO
+        <div id="area-construcao-samara" style="
+    width: 100%; 
+    margin-top: 20px; 
+    background: #000; 
+    border: 1px solid #1f1f1f; 
+    border-radius: 10px; 
+    box-sizing: border-box;
+    display: block;
+    height: 140px; /* DIMINUÍMOS O TAMANHO AQUI */
+    overflow: hidden;
+">
+    <div style="padding: 10px 15px; border-bottom: 1px solid #1f1f1f; background: #050505;">
+        <span style="color: #e6a8d7; font-weight: bold; font-size: 11px; text-transform: uppercase;">
+            🛠️ ÁREA EM CONSTRUÇÃO
+        </span>
+    </div>
+
+    <div style="height: 90px; padding: 10px; display: flex; align-items: center; justify-content: center;">
+        <div style="width: 100%; height: 100%; border: 1px dashed #222; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+            <p style="color: #444; font-size: 10px; font-style: italic; text-align: center; margin: 0;">
+                Espaço fixado e reduzido.<br>
+                Aguardando tabelas de suporte.
+            </p>
+        </div>
+    </div>
+</div>
+    </div> 
+        </div>
+        
+        <div class="right-panel">
+            <div class="tool-box">
+                <div class="box-header">
+                    <h3>Bloco de Notas</h3>
+                    <button class="btn-limpar-pequeno" onclick="document.getElementById('bloco').value=''">LIMPAR</button>
+                </div>
+                <textarea id="bloco" style="height: 140px;" placeholder="Use este espaço para rascunhos rápidos..."></textarea>
+            </div>
+
+<div class="tool-box">
+    <div class="box-header">
+        <h3>Formatador Mágico</h3>                    
+        <button class="btn-limpar-pequeno" onclick="formInput.value=''">LIMPAR</button>
+    </div>
+
+    <textarea id="formInput" class="os-input"
+        style="height: 140px; resize: none; white-space: pre-wrap;"
+        placeholder="Cole o MAC ou Serial bagunçado..."></textarea>   
+    <div class="formatador-buttons">
+        <button class="f-btn" onclick="formatar('clean')">Limpar Símbolos</button>
+        <button class="f-btn" onclick="formatar('min')">Minúsculas</button>
+        <button class="f-btn" onclick="formatar('max')">MAIÚSCULAS</button>
+    </div>
+</div>
+<script>
+function formatar(tipo) {
+    let t = formInput.value;
+    const acoes = {
+        clean: x => x.replace(/[^a-zA-Z0-9\n]/g, ''), // mantém quebra de linha
+        min: x => x.toLowerCase(),
+        max: x => x.toUpperCase()
+    };
+    formInput.value = acoes[tipo](t);
+}</script>
+            <div class="tool-box">
+                <div class="box-header accordion-header" onclick="this.classList.toggle('active')">
+                    <h3><span class="arrow">▼</span>  Chamados - Gerador de Script</h3>
+                    <button class="btn-limpar-pequeno" onclick="limparOS(); event.stopPropagation();">LIMPAR</button>
+                </div>
+                <div class="accordion-body">
+                    <select id="osTema" class="os-input" style="color:#e6a8d7; font-weight:bold; margin-bottom:8px;">
+                        <option value="Problema de Provisionamento - ">Problema de Provisionamento</option>         
+                      <option value="Problema de cliente - ">Problema de Cliente - Acesso a Sites ou Jogos</option>
+                        <option value="Problema de Conexão - ">Problema de Conexão - Perda de Pacote</option>
+                        <option value="Problema de Provisionamento - ">Problema de Conexão - Minerva ou Telefonia</option>
+                    </select>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                        <input id="osContrato" class="os-input" placeholder="Contrato">
+                        <input id="osServico" class="os-input" placeholder="Serviço">
+                        <input id="osNome" class="os-input" placeholder="Nome Assinante" style="grid-column: 1/-1;">
+                        <input id="osCpf" class="os-input" placeholder="CPF/CNPJ">
+                        <input id="osCidade" class="os-input" placeholder="Cidade">
+                        <input id="osCaminho" class="os-input" placeholder="Caminho de Rede" style="grid-column: 1/-1;">
+                        <input id="osSerial" class="os-input" placeholder="Serial ONU" style="grid-column: 1/-1;">
+                        <input id="osTecnico" class="os-input" placeholder="Técnico I-Manager" style="grid-column: 1/-1;">
+                    </div>
+                    <textarea id="osProb" class="os-input" style="height:40px; margin-bottom: 5px;" placeholder="Problema Apresentado..."></textarea>
+                    <textarea id="osProc" class="os-input" style="height:40px;" placeholder="Procedimento Realizado..."></textarea>
+                    <button class="btn-copy-os" id="btnCopiarOS" onclick="gerarOS()">Copiar</button>
+                </div>                
+            </div>     
+        </div>           
+    </div>    
+</div>
+    </div>
+    <div class="footer">Samara de Oliveira Santos</div>
+</div>
+
+<div id="modalSenhas" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🔐 SENHAS DE ACESSO – EQUIPAMENTOS REMOTO </h2>
+            <span class="close-modal" onclick="fecharModalSenhas()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="senhas-grid">
+                <div class="pwd-column">
+                    <h3>🌐 Tabela de Acesso</h3>
+                    
+                    <div class="pwd-card">
+                        <h4>Huawei</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row">
+                            <span class="pwd-user">👤 telecomadmin <button class="btn-copy-icon" onclick="copiarTexto(this, 'telecomadmin')" title="Copiar Usuário">📋</button></span>
+                            <span class="pwd-pass">🔑 admintelecom <button class="btn-copy-icon" onclick="copiarTexto(this, 'admintelecom')" title="Copiar Senha">📋</button></span>
+                        </div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Zhone / Intelbras / FGA2110</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'https://', ':4343')">🌐 Porta 4343</button></div>
+                        <div class="pwd-row">
+                            <span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span>
+                            <span class="pwd-pass">🔑 BM3mgqmf <button class="btn-copy-icon" onclick="copiarTexto(this, 'BM3mgqmf')">📋</button></span>
+                        </div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Nokia</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'https://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row">
+                            <span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span>
+                            <span class="pwd-pass">🔑 C4b0)!G3r <button class="btn-copy-icon" onclick="copiarTexto(this, 'C4b0)!G3r')">📋</button></span>
+                        </div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>TP-Link</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row">
+                            <span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span>
+                            <span class="pwd-pass">🔑 c4b0@t3l3c0m <button class="btn-copy-icon" onclick="copiarTexto(this, 'c4b0@t3l3c0m')">📋</button></span>
+                        </div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Happy (Nova Cruz)</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row">
+                            <span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span>
+                            <span class="pwd-pass">🔑 hw2020 <button class="btn-copy-icon" onclick="copiarTexto(this, 'hw2020')">📋</button></span>
+                        </div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>ZTE</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 user <button class="btn-copy-icon" onclick="copiarTexto(this, 'user')">📋</button></span><span class="pwd-pass">🔑 user <button class="btn-copy-icon" onclick="copiarTexto(this, 'user')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 @4L4r3s_FlY <button class="btn-copy-icon" onclick="copiarTexto(this, '@4L4r3s_FlY')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 C4b0)!G3r <button class="btn-copy-icon" onclick="copiarTexto(this, 'C4b0)!G3r')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 multipro <button class="btn-copy-icon" onclick="copiarTexto(this, 'multipro')">📋</button></span><span class="pwd-pass">🔑 multipro <button class="btn-copy-icon" onclick="copiarTexto(this, 'multipro')">📋</button></span></div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Calix</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'https://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 C4b0)!G3r <button class="btn-copy-icon" onclick="copiarTexto(this, 'C4b0)!G3r')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 C4b0G3r <button class="btn-copy-icon" onclick="copiarTexto(this, 'C4b0G3r')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 mplay123 <button class="btn-copy-icon" onclick="copiarTexto(this, 'mplay123')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 Mult!844 <button class="btn-copy-icon" onclick="copiarTexto(this, 'Mult!844')">📋</button></span></div>
+                    </div>
+                </div>
+
+                <div class="pwd-column">
+                    <h3>🌐 Tabela de Acesso</h3>
+                    
+                    <div class="pwd-card">
+                        <h4>Nokia (Portas 8080 / 8081)</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'https://', ':8080')">8080</button><button onclick="abrirIP(this, 'https://', ':8081')">8081</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 AdminGPON <button class="btn-copy-icon" onclick="copiarTexto(this, 'AdminGPON')">📋</button></span><span class="pwd-pass">🔑 mtmw1r3l3ss <button class="btn-copy-icon" onclick="copiarTexto(this, 'mtmw1r3l3ss')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 AdminGPON <button class="btn-copy-icon" onclick="copiarTexto(this, 'AdminGPON')">📋</button></span><span class="pwd-pass">🔑 ALC#FGU <button class="btn-copy-icon" onclick="copiarTexto(this, 'ALC#FGU')">📋</button></span></div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Nokia</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'https://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 mtmw1r3l3ss <button class="btn-copy-icon" onclick="copiarTexto(this, 'mtmw1r3l3ss')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 support <button class="btn-copy-icon" onclick="copiarTexto(this, 'support')">📋</button></span><span class="pwd-pass">🔑 C4b0)!G3 <button class="btn-copy-icon" onclick="copiarTexto(this, 'C4b0)!G3')">📋</button></span></div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>ZTE (Portas 80 / 8081)</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', ':80')">80</button><button onclick="abrirIP(this, 'http://', ':8081')">8081</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 multipro <button class="btn-copy-icon" onclick="copiarTexto(this, 'multipro')">📋</button></span><span class="pwd-pass">🔑 multipro <button class="btn-copy-icon" onclick="copiarTexto(this, 'multipro')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 multipro <button class="btn-copy-icon" onclick="copiarTexto(this, 'multipro')">📋</button></span><span class="pwd-pass">🔑 decola@2020 <button class="btn-copy-icon" onclick="copiarTexto(this, 'decola@2020')">📋</button></span></div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Huawei</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', ':80')">🌐 Porta 80</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 vianet <button class="btn-copy-icon" onclick="copiarTexto(this, 'vianet')">📋</button></span><span class="pwd-pass">🔑 oiu12ytr <button class="btn-copy-icon" onclick="copiarTexto(this, 'oiu12ytr')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 Epadmin <button class="btn-copy-icon" onclick="copiarTexto(this, 'Epadmin')">📋</button></span><span class="pwd-pass">🔑 adminEp <button class="btn-copy-icon" onclick="copiarTexto(this, 'adminEp')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 Epuser <button class="btn-copy-icon" onclick="copiarTexto(this, 'Epuser')">📋</button></span><span class="pwd-pass">🔑 userEp <button class="btn-copy-icon" onclick="copiarTexto(this, 'userEp')">📋</button></span></div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>TP-Link</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span><span class="pwd-pass">🔑 mtmw1r3l3s <button class="btn-copy-icon" onclick="copiarTexto(this, 'mtmw1r3l3s')">📋</button></span></div>
+                    </div>
+
+                    <div class="pwd-card">
+                        <h4>Zyxel [acesso via IP]</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', '')">🌐 Abrir</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 supervisor</span><span class="pwd-pass">🔑 (ver serial no site)</span></div>
+                    </div>
+                    
+                    <div class="pwd-card">
+                        <h4>PRKS [Portas 80 / 9080 / 34580]</h4>
+                        <div class="ip-box"><input type="text" placeholder="Cole o IP..."><button onclick="abrirIP(this, 'http://', ':80')">80</button><button onclick="abrirIP(this, 'http://', ':9080')">9080</button><button onclick="abrirIP(this, 'http://', ':34580')">34580</button></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span><span class="pwd-pass">🔑 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span><span class="pwd-pass">🔑 oiu12ytr <button class="btn-copy-icon" onclick="copiarTexto(this, 'oiu12ytr')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span><span class="pwd-pass">🔑 hyu12jmn <button class="btn-copy-icon" onclick="copiarTexto(this, 'hyu12jmn')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span><span class="pwd-pass">🔑 parks <button class="btn-copy-icon" onclick="copiarTexto(this, 'parks')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 admin <button class="btn-copy-icon" onclick="copiarTexto(this, 'admin')">📋</button></span><span class="pwd-pass">🔑 parksXXXX* <button class="btn-copy-icon" onclick="copiarTexto(this, 'parksXXXX*')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 cvaha2 <button class="btn-copy-icon" onclick="copiarTexto(this, 'cvaha2')">📋</button></span><span class="pwd-pass">🔑 oiu12yt <button class="btn-copy-icon" onclick="copiarTexto(this, 'oiu12yt')">📋</button></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vsc-section">
+                <h3 style="color: #ffffff; border-bottom: 2px solid #e6a8d7; padding-bottom: 5px; margin-top: 0; font-size: 14px;">📞 VSC Telefonia</h3>
+                <div class="vsc-grid">
+                    <div class="pwd-card">
+                        <h4>Fortaleza - CE</h4>
+                        <span class="ip-badge">IP: 189.124.133.228</span>
+                        <div class="pwd-row"><span class="pwd-user">👤 mike_bo_ce <button class="btn-copy-icon" onclick="copiarTexto(this, 'mike_bo_ce')">📋</button></span><span class="pwd-pass">🔑 8sHghMy4 <button class="btn-copy-icon" onclick="copiarTexto(this, '8sHghMy4')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 lima.matheus_1 <button class="btn-copy-icon" onclick="copiarTexto(this, 'lima.matheus_1')">📋</button></span><span class="pwd-pass">🔑 zpuU90bAIU <button class="btn-copy-icon" onclick="copiarTexto(this, 'zpuU90bAIU')">📋</button></span></div>
+                    </div>
+                    <div class="pwd-card">
+                        <h4>Natal - RN</h4>
+                        <span class="ip-badge">IP: 189.124.133.11</span>
+                        <div class="pwd-row"><span class="pwd-user">👤 mike_bo_rn <button class="btn-copy-icon" onclick="copiarTexto(this, 'mike_bo_rn')">📋</button></span><span class="pwd-pass">🔑 8sHghMy4 <button class="btn-copy-icon" onclick="copiarTexto(this, '8sHghMy4')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 andre.nascimento_2 <button class="btn-copy-icon" onclick="copiarTexto(this, 'andre.nascimento_2')">📋</button></span><span class="pwd-pass">🔑 l0I17HBtR <button class="btn-copy-icon" onclick="copiarTexto(this, 'l0I17HBtR')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 lima.matheus_2 <button class="btn-copy-icon" onclick="copiarTexto(this, 'lima.matheus_2')">📋</button></span><span class="pwd-pass">🔑 zpuU90bAIU <button class="btn-copy-icon" onclick="copiarTexto(this, 'zpuU90bAIU')">📋</button></span></div>
+                    </div>
+                    <div class="pwd-card">
+                        <h4>João Pessoa - PB</h4>
+                        <span class="ip-badge">IP: 189.124.133.228</span>
+                        <div class="pwd-row"><span class="pwd-user">👤 andre.nascimento_3 <button class="btn-copy-icon" onclick="copiarTexto(this, 'andre.nascimento_3')">📋</button></span><span class="pwd-pass">🔑 SuK5M8UU7 <button class="btn-copy-icon" onclick="copiarTexto(this, 'SuK5M8UU7')">📋</button></span></div>
+                        <div class="pwd-row"><span class="pwd-user">👤 lima.matheus_3 <button class="btn-copy-icon" onclick="copiarTexto(this, 'lima.matheus_3')">📋</button></span><span class="pwd-pass">🔑 zpuU90bAIU <button class="btn-copy-icon" onclick="copiarTexto(this, 'zpuU90bAIU')">📋</button></span></div>
+                    </div>
+                </div>
+                <div class="pwd-obs" style="margin-top: 15px;">
+                    <b>ℹ️ GUIA DE DISTRIBUIDOR DE TELEFONIA (Exemplo: 00:00:00:00:00:01)</b><br>
+                    Utilize a seguinte distribuição por Estado:<br>
+                    <b>1-CE</b> (Fortaleza) &nbsp;|&nbsp; <b>2-RN</b> (Natal) &nbsp;|&nbsp; <b>3-PB</b> (João Pessoa)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalUnm" class="modal-overlay" onclick="fecharModalFora(event, 'modalUnm')">
+    <div class="modal-content" style="width: 600px; max-width: 95%;">
+        <div class="modal-header">
+            <h3>📊 Legenda UNM</h3>
+            <span class="close-modal" style="cursor: pointer; font-size: 28px; line-height: 1;" onclick="fecharModal('modalUnm')">&times;</span>
+        </div>
+        <div class="modal-body" style="line-height: 2.2; padding: 20px; white-space: nowrap; font-size: 12px;">
+            <div><span class="dot" style="background:#28a745;"></span> <b>Verde:</b> Equipamento conectado e funcionando corretamente.</div>
+            <div><span class="dot" style="background:#ffc107;"></span> <b>Amarelo:</b> Equipamento conectado, mas com problemas de comunicação ou baixa intensidade de sinal.</div>
+            <div><span class="dot" style="background:#dc3545;"></span> <b>Vermelho:</b> LOSS / Falha de conexão, problema de hardware ou software.</div>
+            <div><span class="dot" style="background:#fd7e14;"></span> <b>Laranja:</b> Equipamento em processo de inicialização ou atualização.</div>
+            <div><span class="dot" style="background:#007bff;"></span> <b>Azul:</b> Desativada ou em modo de Stand-by.</div>
+            <div><span class="dot" style="background:#6c757d;"></span> <b>Cinza:</b> Desligada ou Offline.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+let acaoAtiva = null;
+
+// Função utilitária 'd()': Valores digitados nas caixas
+const d = () => ({
+    id: document.getElementById("id")?.value || "{ID}",
+    sn: document.getElementById("sn")?.value || "{SERIAL}",
+    sl: document.getElementById("sl")?.value || "{PLACA}",
+    po: document.getElementById("po")?.value || "{PON}",
+    nm: document.getElementById("nm")?.value || "{CONTRATO}",
+    vl: document.getElementById("vl")?.value || "{VLAN}",
+    fsp: document.getElementById("fsp")?.value || "0/0/0",
+    lp: document.getElementById("lp")?.value || "{LINE}",
+    sp: document.getElementById("sp")?.value || "{SRV}",
+    gem: document.getElementById("gem")?.value || "{GEM}",
+    spid: document.getElementById("spid")?.value || "{SP-ID}",
+    tel: document.getElementById("tel")?.value || "{TELEFONE}",
+    pass: document.getElementById("pass")?.value || "{SENHA}",
+    onu: document.getElementById("onu")?.value || "{id_onu}" // Campo novo para o Multicast
+});
+
+function render() { if(acaoAtiva) acaoAtiva(); }
+function setAcao(fn) { acaoAtiva = fn; render(); }
+
+// ==========================================
+// MENU PRINCIPAL DE CARREGAMENTO DAS OLTS
+// ==========================================
+function carregarOlt(nome) {
+    const inp = document.getElementById("inputs-area");
+    const sub = document.getElementById("submenu-area");
+    acaoAtiva = null;
+
+    if(nome === 'CALIX') {
+        sub.innerHTML = `
+            <button onclick="setAcao(c_clx)">Consultas</button>
+            <button onclick="setAcao(p_clx)">Provisionamento</button>
+            <button onclick="setAcao(v_clx)">Voz (SIP) e Prov.</button>
+            <button onclick="setAcao(g_clx)">Gerência</button>`;
+        inp.innerHTML = `
+            <input id="sn" placeholder="Serial (Ex: 53340F)" oninput="render()">
+            <input id="id" placeholder="ID (Ex: 59040107)" oninput="render()">
+            <input id="sl" placeholder="Placa (Ex: 1)" oninput="render()">
+            <input id="po" placeholder="PON (Ex: 3)" oninput="render()">
+            <input id="lp" placeholder="Profile (Ex: 844G-L3)" oninput="render()">
+            <input id="tel" placeholder="Telefone Linha 1" oninput="render()">
+            <input id="pass" placeholder="Senha Linha 1" oninput="render()">`;    
+    } else if (nome === 'DATACOM') {
+        sub.innerHTML = `
+            <button onclick="setAcao(c_dtm)">Consultas</button>
+            <button onclick="setAcao(b_dtm)">Bridge</button>
+            <button onclick="setAcao(r_dtm)">Router</button>
+            <button onclick="setAcao(d_dtm)">Desprovisionar</button>`;
+        inp.innerHTML = `
+            <input id="sn" placeholder="Serial (Ex: ZTEG36C508D)" oninput="render()">
+            <input id="id" placeholder="ID da ONU (Ex: 19)" oninput="render()">
+            <input id="sl" placeholder="Placa (Ex: 1/1)" oninput="render()">
+            <input id="po" placeholder="PON (Ex: 14)" oninput="render()">
+            <input id="nm" placeholder="Nome/Contrato" oninput="render()">
+            <input id="vl" placeholder="VLAN (Ex: 3833)" oninput="render()">
+            <input id="spid" placeholder="ID Service-Port (P/ Limpeza)" oninput="render()">`;
+    } else if (nome === 'HUAWEI') {
+        sub.innerHTML = `
+            <button onclick="setAcao(c_hw)">Consultas / Status</button>
+            <button onclick="setAcao(pb_hw)">Padrão Bridge</button>
+            <button onclick="setAcao(pr_hw)">Padrão Router</button>
+            <button onclick="setAcao(ws_hw)">Webnet SysOS</button>
+            <button onclick="setAcao(wt_hw)">Webby (Tupã)</button>
+            <button onclick="setAcao(wb_hw)">Webby (Bastos/Iacri)</button>
+            <button onclick="setAcao(d_hw)">Desprovisionar</button>`;
+        inp.innerHTML = `
+            <input id="fsp" placeholder="Ex: 15 (PON) ou 5/15 (Slot/PON)" oninput="render()">
+            <input id="sn" placeholder="FSAN (Ex: 48575443...)" oninput="render()">
+            <input id="id" placeholder="ID ONU (Ex: 64)" oninput="render()">
+            <input id="lp" placeholder="Line Profile (Ex: 401)" oninput="render()">
+            <input id="sp" placeholder="Srv Profile (Ex: 401)" oninput="render()">
+            <input id="vl" placeholder="VLAN / GEM (Ex: 401)" oninput="render()">
+            <input id="spid" placeholder="Service Port ID (Ex: 2225)" oninput="render()">
+            <input id="nm" placeholder="Descrição (Nome do Cliente)" oninput="render()">`;
+    } else {
+        sub.innerHTML = `<button>Em Desenvolvimento...</button>`; 
+        inp.innerHTML = "";
+    }
+    document.getElementById("tela").innerText = nome + " selecionada. Escolha uma ação acima.";
+}
+
+// ==========================================
+// BANCO DE COMANDOS DAS OLTS
+// ==========================================
+
+/* --- CALIX (ATUALIZADA COM VOZ SIP) --- */
+function c_clx() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">CÁLIX ⇒ CONSULTAS E TROUBLESHOOTING</span>
+
+<span class="cmd-comment">Desativar alarmes</span>set session tca-notif disabled alarm-notif disabled event-notif disabled pager disabled timeout disabled
+
+<span class="cmd-comment">Verificar ont não provisionada:</span>show ont unassigned
+
+<span class="cmd-comment">Verificar ONT pelo FSAN:</span>show ont serial-number ${x.sn}
+
+<span class="cmd-comment">Verificar ONT na pon:</span>show ont on-gpon-port ${x.sl}/${x.po}
+
+<span class="cmd-comment">Verificar ONTs pela posição (Descobertas):</span>show ont discovered on-gpon-port ${x.sl}/${x.po}
+
+<span class="cmd-comment">Verificar detalhes de todas as ONTs:</span>show ont discovered detail
+
+<span class="cmd-comment">Verificar detalhes de ONT específica:</span>show ont ${x.id} detail
+
+<span class="cmd-comment">Verificar VLAN de ONT:</span>show ont ${x.id} vlans
+
+<span class="cmd-comment">Verificar posição de ONT ID:</span>show ont ${x.id} ont-pon-us-cos
+
+<span class="cmd-comment">Verificar IP:</span>show dhcp leases
+
+<span class="cmd-comment">Verificar IP em uma ONT específica:</span>show dhcp leases ont-port ${x.id}/G1 detail
+
+<span class="cmd-comment">VERIFICAR TODAS AS INFORMAÇÕES DAS ONTs NA PON:</span>show ont on-gpon-port ${x.sl}/${x.po} detail
+
+<span class="cmd-comment">VERIFICAR POTÊNCIAS NAS ONTs DA PON:</span>show ont on-gpon-port ${x.sl}/${x.po} real-time-data`; 
+}
+
+function p_clx() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">⇒ Provisionar ONT Cálix [ COM VLAN 298 E 299 ]</span>
+
+<span class="cmd-comment">Desativar alarmes</span>set session tca-notif disabled alarm-notif disabled event-notif disabled pager disabled timeout disabled
+
+<span class="cmd-comment">Provisionamento Base de Internet</span>create ont ${x.id} profile ${x.lp} serial-number ${x.sn} admin-state enabled
+set ont-port ${x.id}/G1 mgmt-mode external instance rg-3
+set ont-port ${x.id}/G1 rg-mgmt-profile Rg-Mgmt-Prof-1
+add eth-svc Data1 to-ont-port ${x.id}/G1 bw-profile 40099200 svc-tag-action TA-V-301-L3 admin-state enabled
+set ont-port ${x.id}/G1 eth-svc Data1 bw-profile 40099200
+remove ont-port ${x.id}/g2 from-res-gw
+
+<span class="cmd-comment">Configuração VLAN 298 (Linha de Telefonia / Voz)</span>add eth-svc Data3 to-ont-port ${x.id}/g2 bw-profile PHONE-E1 svc-tag-action TA-V-298-L2 admin-state enabled
+
+<span class="cmd-comment">Configuração VLAN 299 (TV / Multicast)</span>add eth-svc Data2 to-ont-port ${x.id}/G1 bw-profile IPTV svc-tag-action TA-V-299 mcast-profile IPTV-MCast-Prof-1 admin-state enabled
+
+<span class="cmd-comment">⇒ Verificar conectividade</span>show ont ${x.id} ont-pon-us-cos
+show ont ${x.id} vlans`; 
+}
+
+function v_clx() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">CÁLIX ⇒ TELEFONIA (SIP) E RESUMO DE CORREÇÕES</span>
+
+<span class="cmd-comment">Telefone Calix pra ver se as portas estão habilitadas</span>show ont-port ${x.id}/p1
+show ont-port ${x.id}/p2
+
+<span class="cmd-comment">Limpeza das portas para evitar erro de "service already exists"</span>remove sip-svc from-ont-port ${x.id}/p1
+remove sip-svc from-ont-port ${x.id}/p2
+
+<span class="cmd-comment">Configuração do IP Host de Voz</span>set ont ${x.id} ip-host sip svc-tag-action TA-V-298
+
+<span class="cmd-comment">Configuração da Linha 1 (Porta P1)</span>add sip-svc to-ont-port ${x.id}/p1 sip-gw-profile VSC1 user ${x.tel} password ${x.pass} uri ${x.tel} dial-plan Dial-Plan-1 call-waiting disabled caller-id enabled three-way-calling enabled t38-fax-relay enabled admin-state enabled
+
+<span class="cmd-comment">Configuração da Linha 2 (Porta P2) - (Substitua os valores manualmente se precisar)</span>add sip-svc to-ont-port ${x.id}/p2 sip-gw-profile VSC1 user {TEL_LINHA_2} password {SENHA_LINHA_2} uri {TEL_LINHA_2} dial-plan Dial-Plan-1 call-waiting disabled caller-id enabled three-way-calling enabled t38-fax-relay enabled admin-state enabled
+
+<span class="cmd-title" style="margin-top: 25px;">⇒ RESUMO DAS CORREÇÕES (PROVISIONAMENTO + VOZ)</span>
+
+<span class="cmd-comment">Provisionamento Base L3</span>create ont ${x.id} profile ${x.lp} serial-number ${x.sn} admin-state enabled
+set ont-port ${x.id}/G1 mgmt-mode external instance rg-3
+set ont-port ${x.id}/G1 rg-mgmt-profile Rg-Mgmt-Prof-1
+
+<span class="cmd-comment">Internet (VLAN 301)</span>add eth-svc Data1 to-ont-port ${x.id}/G1 bw-profile 1000991000 svc-tag-action TA-V-301-L3 admin-state enabled
+set ont-port ${x.id}/G1 eth-svc Data1 bw-profile 1000991000
+
+<span class="cmd-comment">Voz (VLAN 298 e SIP)</span>set ont ${x.id} ip-host sip svc-tag-action TA-V-298
+add sip-svc to-ont-port ${x.id}/p1 sip-gw-profile VSC1 user ${x.tel} password ${x.pass} uri ${x.tel} dial-plan Dial-Plan-1 call-waiting disabled caller-id enabled three-way-calling enabled t38-fax-relay enabled admin-state enabled
+ 
+<span class="cmd-comment">Reset Forçado</span>reset ont ${x.id} forced
+
+<span class="cmd-comment">Como o menu de ont é limitado, tente consultar a porta diretamente para ver se ela está "Up":</span>show ont-port ${x.id}/p1
+show ont-port ${x.id}/p2`; 
+}
+
+function g_clx() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">CÁLIX ⇒ GERÊNCIA E MANUTENÇÃO</span>
+
+<span class="cmd-comment">Habilitar acesso remoto / Gerência (1440 min = 24h):</span>set ont-port ${x.id}/G1 remote-access-time 1440
+
+<span class="cmd-comment">Reiniciar ONT:</span>reset ont ${x.id}
+reset ont ${x.id} forced
+
+<span class="cmd-comment">DELETAR ONT:</span>delete ont ${x.id} forced`; 
+}
+
+/* --- DATACOM (ATUALIZADA E OTIMIZADA) --- */
+function c_dtm() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">DATACOM ⇒ CONSULTAS E TROUBLESHOOTING</span>
+
+<span class="cmd-comment">Listar todas as ONU’s provisionadas da OLT:</span>show interface gpon onu
+
+<span class="cmd-comment">Verificar ONU não provisionada (Descobertas):</span>show interface gpon discovered-onus
+
+<span class="cmd-comment">Verificar disponibilidade de ID na PON:</span>show interface gpon ${x.sl}/${x.po} onu
+
+<span class="cmd-comment">Verificar conectividade / Buscar por Serial:</span>show interface gpon onu | include ${x.sn}
+
+<span class="cmd-comment">Verificar informações de uma ONU específica:</span>show interface gpon ${x.sl}/${x.po} onu ${x.id}
+
+<span class="cmd-comment">Verificar Sinal Óptico da ONU em questão:</span>show interface gpon ${x.sl}/${x.po} onu ${x.id} optical-info
+
+<span class="cmd-comment">Verificar Service-Port (Saber se é gem 2 ou gem 3):</span>show running-config service-port`; 
+}
+
+function b_dtm() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">DATACOM ⇒ WEBBY BRIDGE (OPÇÕES DE PROFILE)</span>
+
+<span class="cmd-comment">OPÇÃO 1 - Profile Dinâmico (VLAN_1000_b):</span>config terminal
+interface gpon ${x.sl}/${x.po}
+ onu ${x.id}
+  name ${x.nm}
+  serial-number ${x.sn}
+  line-profile ${x.vl}_1000_b
+  ethernet 1
+   negotiation
+   no shutdown
+   native vlan vlan-id ${x.vl}
+  commit
+  exit
+
+  <span class="cmd-comment">Configurando Service-Port:</span>service-port new
+ gpon ${x.sl}/${x.po} onu ${x.id} gem 2 description ${x.nm} match vlan vlan-id ${x.vl} action vlan replace vlan-id ${x.vl}
+commit
+exit
+exit
+
+<span class="cmd-comment">OPÇÃO 2 - Profile Fixo (BRIDGE_PPPOE):</span>config terminal
+interface gpon ${x.sl}/${x.po}
+ onu ${x.id}
+  name ${x.nm}
+  serial-number ${x.sn}
+  line-profile BRIDGE_PPPOE
+  ethernet 1
+   negotiation
+   no shutdown
+   native vlan vlan-id ${x.vl}
+  commit
+  exit
+
+  <span class="cmd-comment">Configurando Service-Port:</span>service-port new
+ gpon ${x.sl}/${x.po} onu ${x.id} gem 2 description ${x.nm} match vlan vlan-id ${x.vl} action vlan replace vlan-id ${x.vl}
+commit
+exit
+exit`; 
+}
+
+function r_dtm() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">DATACOM ⇒ WEBBY ROUTER</span>
+
+<span class="cmd-comment">Adicionando ONU na PON e configurando:</span>config terminal
+interface gpon ${x.sl}/${x.po}
+ onu ${x.id}
+  name ${x.nm}
+  serial-number ${x.sn}
+  line-profile ${x.vl}_1000_r
+  ethernet 1
+   negotiation
+   no shutdown
+   native vlan vlan-id ${x.vl}
+  commit
+  exit
+
+<span class="cmd-comment">Configurando Service-Port:</span>service-port new
+ gpon ${x.sl}/${x.po} onu ${x.id} gem 2 description ${x.nm} match vlan vlan-id ${x.vl} action vlan replace vlan-id ${x.vl}
+commit
+exit
+exit`; 
+}
+
+function d_dtm() { 
+    let x = d(); 
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">DATACOM ⇒ DESPROVISIONAR E LIMPEZA</span>
+
+<span class="cmd-comment">Remover ONU e Service-Port:</span>config
+interface gpon ${x.sl}/${x.po}
+ no onu ${x.id}
+ top
+ no service-port ${x.spid}
+ commit
+ exit`; 
+}
+
+/* ==========================================
+   HUAWEI - (ATUALIZADA E OTIMIZADA)
+   ========================================== */
+
+// Função do 0/1 automático
+function hw_parse(fsp_val) {
+    if (!fsp_val || fsp_val.trim() === "") return { fs: "0/1", pon: "{PON}", full: "0/1/{PON}", space: "0 1 {PON}" };
+    let p = fsp_val.trim().split('/');
+    let f, s, pon;
+    if (p.length === 1) { f = "0"; s = "1"; pon = p[0]; }
+    else if (p.length === 2) { f = "0"; s = p[0]; pon = p[1]; }
+    else if (p.length === 3) { f = p[0]; s = p[1]; pon = p[2]; }
+    else { return { fs: "{F/S}", pon: "{PON}", full: "{F/S/P}", space: "{F} {S} {P}" }; }
+    return { fs: `${f}/${s}`, pon: pon, full: `${f}/${s}/${pon}`, space: `${f} ${s} ${pon}` };
+}
+
+function c_hw() { 
+    let x = d();
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ CONSULTAS E TROUBLESHOOTING</span>
+
+<span class="cmd-comment">Consultar service port</span>display service-port port ${hw.full} ont ${x.id}
+
+<span class="cmd-comment">Consultar ONUs desprovisionadas</span>display ont autofind all
+
+<span class="cmd-comment">Consultar card/pon</span>display ont info ${hw.space} all
+
+<span class="cmd-comment">Consultar onde o equipamento está provisionado (FSAN)</span>display ont info by-sn ${x.sn}
+
+<span class="cmd-comment">Consultar status e sinal da ONU</span>display ont info ${hw.full} ${x.id}
+display ont optical-info ${hw.full} ${x.id}`; 
+}
+
+function pb_hw() { 
+    let x = d(); 
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ PROVISIONAMENTO BRIDGE (PADRÃO)</span>
+
+<span class="cmd-comment">Entrar no modo administrador e checar:</span>enable
+config
+display ont autofind all
+interface gpon ${hw.fs}
+display ont info ${hw.space} all
+
+<span class="cmd-comment">Provisionamento da ONU:</span>ont add ${hw.pon} ${x.id} sn-auth ${x.sn} omci ont-lineprofile-id ${x.lp} ont-srvprofile-id ${x.sp} desc "${x.nm}"
+ont port native-vlan ${hw.pon} ${x.id} eth 1 vlan ${x.vl}
+quit
+
+<span class="cmd-comment">Service Port:</span>display service-port next-free-index
+service-port ${x.spid} vlan ${x.vl} gpon ${hw.full} ont ${x.id} gemport ${x.vl} multi-service user-vlan ${x.vl} tag-transform translate`; 
+}
+
+function pr_hw() { 
+    let x = d(); 
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ PROVISIONAMENTO ROUTER (PADRÃO)</span>
+
+<span class="cmd-comment">Entrar no modo administrador e checar:</span>enable
+config
+display ont autofind all
+interface gpon ${hw.fs}
+display ont info ${hw.space} all
+
+<span class="cmd-comment">Provisionamento da ONU:</span>ont add ${hw.pon} ${x.id} sn-auth ${x.sn} omci ont-lineprofile-id ${x.lp} ont-srvprofile-id ${x.sp} desc "${x.nm}"
+quit
+
+<span class="cmd-comment">Service Port:</span>display service-port next-free-index
+service-port ${x.spid} vlan ${x.sp} gpon ${hw.full} ont ${x.id} gemport ${x.sp} multi-service user-vlan ${x.lp} tag-transform translate`; 
+}
+
+function ws_hw() { 
+    let x = d(); 
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ WEBNET SYSOS (BRIDGE)</span>
+
+<span class="cmd-comment">Verificações Iniciais:</span>enable
+display ont info ${hw.space} all
+config
+interface gpon ${hw.fs}
+
+<span class="cmd-comment">Provisionamento:</span>ont add ${hw.pon} ${x.id} sn-auth ${x.sn} omci ont-lineprofile-id ${x.lp} ont-srvprofile-id ${x.sp} desc "${x.nm}"
+ont port native-vlan ${hw.pon} ${x.id} eth 1 vlan ${x.vl} priority 0
+quit
+
+<span class="cmd-comment">Service-Port:</span>display service-port next-free-index
+service-port ${x.spid} vlan ${x.vl} gpon ${hw.full} ont ${x.id} gemport ${hw.pon} multi-service user-vlan ${x.vl} tag-transform translate`; 
+}
+
+function wt_hw() { 
+    let x = d(); 
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ REDE WEBBY (TUPÃ - BRIDGE)</span>
+
+<span class="cmd-comment">Entrar no modo administrador e checar:</span>enable
+config
+display ont autofind all
+interface gpon ${hw.fs}
+display ont info ${hw.space} all
+
+<span class="cmd-comment">Provisionamento Tupã:</span>ont add ${hw.pon} ${x.id} sn-auth ${x.sn} omci ont-lineprofile-id ${x.lp} ont-srvprofile-id ${x.sp} desc "${x.nm}"
+ont port native-vlan ${hw.pon} ${x.id} eth 1 vlan ${x.vl}
+quit
+
+<span class="cmd-comment">Service Port:</span>display service-port next-free-index
+service-port ${x.spid} vlan ${x.vl} gpon ${hw.full} ont ${x.id} gemport ${x.vl} multi-service user-vlan ${x.vl} tag-transform translate`; 
+}
+
+function wb_hw() { 
+    let x = d(); 
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ REDE WEBBY (BASTOS E IACRI - BRIDGE)</span>
+
+<span class="cmd-comment">Pré-check e Acesso à Interface:</span>enable
+config
+display ont autofind all
+display current-configuration
+interface gpon ${hw.fs}
+
+<span class="cmd-comment">Provisionamento Bastos/Iacri:</span>ont add ${hw.pon} ${x.id} sn-auth ${x.sn} omci ont-lineprofile-id ${x.lp} ont-srvprofile-id ${x.sp} desc "${x.nm}"
+ont port native-vlan ${hw.pon} ${x.id} eth 1 vlan ${x.vl} priority 0
+quit
+
+<span class="cmd-comment">Service Port:</span>display service-port next-free-index
+service-port ${x.spid} vlan ${x.vl} gpon ${hw.full} ont ${x.id} gemport ${x.vl} multi-service user-vlan ${x.vl} tag-transform translate`; 
+}
+
+function d_hw() { 
+    let x = d(); 
+    let hw = hw_parse(x.fsp);
+    document.getElementById("tela").innerHTML = `<span class="cmd-title">HUAWEI ⇒ DESPROVISIONAR E LIMPEZA</span>
+
+<span class="cmd-comment">Remover Service-Port:</span>undo service-port port ${hw.full} ont ${x.id}
+
+<span class="cmd-comment">Remover ONU da PON:</span>interface gpon ${hw.fs}
+ont delete ${hw.pon} ${x.id}
+quit`; 
+}
+
+// ==========================================
+// FUNÇÕES DE AÇÃO DOS BOTÕES
+// ==========================================
+
+function formatarTxt(acao) { 
+    let campo = document.getElementById("formInput"); 
+    if (!campo.value) return;
+
+    if(acao === 'simbolos') {
+        campo.value = campo.value.replace(/[:.,\-\s]/g, ""); 
+    } else if(acao === 'min') {
+        campo.value = campo.value.toLowerCase(); 
+    } else if(acao === 'max') {
+        campo.value = campo.value.toUpperCase(); 
+    }
+    navigator.clipboard.writeText(campo.value); 
+}
+
+function limparInputs() { 
+    document.querySelectorAll(".inputs-verticais input").forEach(input => input.value = ""); 
+    render(); 
+    let btn = document.getElementById("btnLimparInputs");
+    btn.classList.add('active-clear'); 
+    btn.innerText = "Campos Limpos!";
+    setTimeout(() => { btn.classList.remove('active-clear'); btn.innerText = "Limpar Campos"; }, 1500);
+}
+
+function copiarComando() { 
+    let texto = document.getElementById("tela").innerText;
+    navigator.clipboard.writeText(texto); 
+    let b = document.getElementById("btnCopiarCmd"); 
+    b.innerText = "Comando Copiado!"; 
+    b.classList.add('success'); 
+    setTimeout(() => { b.innerText = "Copiar Comando"; b.classList.remove('success'); }, 2000); 
+}
+
+function gerarOS() { 
+    const v = (id) => document.getElementById(id).value; 
+    let textoOS = `${v('osTema')}\n\nContrato:\t${v('osContrato')}\nAssinante:\t${v('osNome')}\nCPF/CNPJ:\t${v('osCpf')}\nServiço:\t${v('osServico')}\nCidade:\t${v('osCidade')}\nCaminho da Rede:\t${v('osCaminho')}\nSerial ONU:\t${v('osSerial')}\nTécnico:\t${v('osTecnico')}\n\nProblema Apresentado:\n${v('osProb')}\n\nProcedimento Realizado:\n${v('osProc')}`; 
+    navigator.clipboard.writeText(textoOS); 
+    let b = document.getElementById("btnCopiarOS"); 
+    b.innerText = "Script Copiado!"; 
+    b.style.background = "#28a745"; 
+    b.style.color = "white";
+    setTimeout(() => { b.innerText = "Gerar e Copiar"; b.style.background = "#e6a8d7"; b.style.color = "#000"; }, 2000); 
+}
+
+function limparOS() { document.querySelectorAll('.accordion-body input, .accordion-body textarea').forEach(i => i.value = ""); }
+
+// ==========================================
+// FUNÇÕES DOS MODAIS
+// ==========================================
+function abrirModalSenhas() { document.getElementById('modalSenhas').style.display = 'flex'; }
+function fecharModalSenhas() { document.getElementById('modalSenhas').style.display = 'none'; }
+function abrirModal(id) { document.getElementById(id).style.display = 'flex'; }
+function fecharModal(id) { document.getElementById(id).style.display = 'none'; }
+
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) { event.target.style.display = "none"; }
+}
+function fecharModalFora(event, id) { if (event.target.id === id) fecharModal(id); }
+
+function copiarTexto(btn, texto) {
+    navigator.clipboard.writeText(texto).then(() => {
+        btn.classList.add('copied');
+        btn.innerText = "✅"; 
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerText = "📋"; }, 1500);
+    });
+}
+function copyM(t) { navigator.clipboard.writeText(t); }
+
+function abrirIP(btn, protocolo, porta) {
+    let container = btn.parentElement;
+    let ip = container.querySelector('input').value.trim();
+    if(!ip) { alert("Por favor, cole o IP na caixinha primeiro!"); return; }
+    ip = ip.replace(/^https?:\/\//, '').split('/')[0];
+    let url = protocolo + ip + porta;
+    window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
+
